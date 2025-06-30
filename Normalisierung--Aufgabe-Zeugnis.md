@@ -6,11 +6,25 @@ Bringe das Zeugnis schrittweise nach 3NF:
 
 Vorgehen: Alle Attribute werden gesammelt: 
 
+### Bringe die Tabelle nach 1NF
+
 ```
-Zeugnis(Nachname, Vorname, Geburtsdatum, Geburtsort, Beruf, Fachklasse, Schuljahr, Halbjahr, Fehlstunden,
-Unentschuldigt, Fächer , Noten , Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung , Bemerkung , Ausstellungsort, Lernbereich) 
+1NF_Zeugnis(_Nachname_, _Vorname_, _Schuljahr_, _Halbjahr_, _Geburtsdatum_, Geburtsort, Beruf, Fachklasse,  Fehlstunden,
+Unentschuldigt, _Fächer_ , Noten , Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung , Bemerkung , Ausstellungsort, Lernbereich) 
 
 ```
 
-### Bringe die Tabelle nach 1NF!
+
+### Bringe die Tabelle nach 2NF
+
+
+
+```
+1NF_Zeugnis(_Nachname_, _Vorname_, _Schuljahr_, _Halbjahr_, _Geburtsdatum_, Geburtsort, Beruf, Fachklasse,  Fehlstunden,
+Unentschuldigt, _Fächer_ , Noten , Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung , Bemerkung , Ausstellungsort, Lernbereich) 
+
+Student (_Nachname_, _Vorname_, Geburtsort, _Geburtsdatum_)
+
+
+```
 
