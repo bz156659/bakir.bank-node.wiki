@@ -73,3 +73,37 @@ CD-Sammlung  ( Künstlername , Geburtsdatum , CDTitel, Label, Landküzel, Land ,
 ```
 ### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF 
 ```
+
+## Forderungen der 3NF nach Codd
+
+* Tabelle muss bereits in 2NF sein.
+* Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
+
+
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: " Können Sie mit den Wert nennen, wenn ich den Wert 
+eines anderen Nichtschlüsselattributs gebe?" 
+
+Konkret : " Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?" 
+
+```
+3NF_CD-Sammlung ( Künstlername_, CD-Titel_ _Liedname_)
+
+3NF_Künstler ( _Künstlername_, Geburtsdatum) 
+
+3NF_KünstlerCD (_Künstler_, CDTitel_, Label, Landkürzel,  Spieldauer ) 
+
+3NF_Land (_Landkürzel_, Land) 
+
+
+3NF_Label (_Label_, Landkürzel) 
+
+```
+
+Die Tabelle CD-Sammlung hat keine NS-Attribute . Also ist die Tabelle automatisch in 3NF , sobald sie in 2NF ist. 
+Die Tabelle Künstler hat nur ein NS-Attribut . Also ist die Tabelle automatisch in 3NF , sobald sie in 2NF ist. 
+Das Land ist Abhängig vom Landkürzel.
+
+Konkret: " Wenn ich "DE" gebe , dann ist die Antwort eindeutig "Deutschland" 
+
+Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
+Das jenige Attribut, von dem das abhängige abhängt , wird zum Schlüssel in der neuen Tabelle. 
